@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ComplianceIQ.Api/ComplianceIQ.Api.csproj" />
+    <Project Path="src/ComplianceIQ.Core/ComplianceIQ.Core.csproj" />
+    <Project Path="src/ComplianceIQ.Eval/ComplianceIQ.Eval.csproj" />
+    <Project Path="src/ComplianceIQ.Infrastructure/ComplianceIQ.Infrastructure.csproj" />
+    <Project Path="src/ComplianceIQ.McpServer/ComplianceIQ.McpServer.csproj" />
+    <Project Path="src/ComplianceIQ.Retrieval/ComplianceIQ.Retrieval.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ComplianceIQ.Tests/ComplianceIQ.Tests.csproj" />
+  </Folder>
+</Solution>
