@@ -1,14 +1,20 @@
+using ComplianceIQ.Core.Abstractions;
+using ComplianceIQ.Core.Services;
+using ComplianceIQ.Infrastructure.Embeddings;
+using ComplianceIQ.Infrastructure.Storage;
 using ComplianceIQ.Retrieval.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddGrpc();
+builder.Services.AddSingleton<IEmbeddingService>(new HashingEmbeddingService());
+builder.Services.AddSingleton<IVectorStore, InMemoryVectorStore>();
+builder.Services.AddSingleton<IDocumentRepository, InMemoryDocumentRepository>();
+builder.Services.AddSingleton<IngestionService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-app.MapGrpcService<GreeterService>();
-app.MapGet("/", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
+app.MapGrpcService<RetrievalGrpcService>();
+app.MapGet("/", () => "ComplianceIQ Retrieval gRPC service");
 
 app.Run();
