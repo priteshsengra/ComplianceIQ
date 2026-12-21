@@ -9,6 +9,13 @@ namespace ComplianceIQ.Infrastructure.Embeddings;
 /// </summary>
 public partial class HashingEmbeddingService(int dimensions = 512) : IEmbeddingService
 {
+    private static readonly HashSet<string> StopWords = new()
+    {
+        "the", "and", "for", "are", "was", "were", "with", "what", "which", "this", "that",
+        "these", "those", "from", "its", "has", "have", "had", "not", "but", "all", "any",
+        "can", "does", "how", "when", "where", "why", "will", "would", "should", "who"
+    };
+
     public int Dimensions { get; } = dimensions;
 
     public Task<float[]> EmbedAsync(string text, CancellationToken ct = default)
@@ -18,7 +25,7 @@ public partial class HashingEmbeddingService(int dimensions = 512) : IEmbeddingS
         foreach (Match match in WordRegex().Matches(text.ToLowerInvariant()))
         {
             var token = match.Value;
-            if (token.Length < 3) continue;
+            if (token.Length < 3 || StopWords.Contains(token)) continue;
             vector[(int)(Fnv1a(token) % (uint)Dimensions)] += 1f;
         }
 
