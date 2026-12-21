@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ComplianceIQ.Core\ComplianceIQ.Core.csproj" />
+    <ProjectReference Include="..\ComplianceIQ.Infrastructure\ComplianceIQ.Infrastructure.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
