@@ -1,18 +1,26 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>810abf30-b77a-4b69-8b23-3d3fb2be27b0</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.37.1" />
+    <PackageReference Include="Grpc.Net.ClientFactory" Version="2.85.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.86.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ComplianceIQ.Core\ComplianceIQ.Core.csproj" />
     <ProjectReference Include="..\ComplianceIQ.Infrastructure\ComplianceIQ.Infrastructure.csproj" />
+    <Protobuf Include="..\ComplianceIQ.Retrieval\Protos\retrieval.proto" GrpcServices="Client" Link="Protos\retrieval.proto" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+option csharp_namespace = "ComplianceIQ.Contracts";
+
+package retrieval;
+
+service RetrievalService {
+  rpc IngestDocument (IngestRequest) returns (IngestReply);
+  rpc Search (SearchRequest) returns (SearchReply);
+  rpc ListDocuments (ListDocumentsRequest) returns (ListDocumentsReply);
+}
+
+message IngestRequest {
+  string title = 1;
+  string content = 2;
+}
+
+message IngestReply {
+  string document_id = 1;
+  string title = 2;
+  int32 chunk_count = 3;
+}
+
+message SearchRequest {
+  string query = 1;
+  int32 top_k = 2;
+}
+
+message SearchReply {
+  repeated SearchHit hits = 1;
+}
+
+message SearchHit {
+  string chunk_id = 1;
+  string document_id = 2;
+  string document_title = 3;
+  int32 index = 4;
+  string text = 5;
+  float score = 6;
+}
+
+message ListDocumentsRequest {
+  int32 skip = 1;
+  int32 take = 2;
+}
+
+message ListDocumentsReply {
+  repeated DocumentSummary documents = 1;
+}
+
+message DocumentSummary {
+  string id = 1;
+  string title = 2;
+  string status = 3;
+  int32 chunk_count = 4;
+}
