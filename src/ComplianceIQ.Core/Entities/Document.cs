@@ -50,4 +50,12 @@ public class Document
 
         Status = _chunks.Count > 0 ? DocumentStatus.Chunked : DocumentStatus.Uploaded;
     }
+
+    public void MarkEmbedded()
+    {
+        if (_chunks.Count == 0)
+            throw new InvalidOperationException("Cannot mark a document with no chunks as embedded.");
+
+        Status = DocumentStatus.Embedded;
+    }
 }
